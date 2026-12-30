@@ -14,7 +14,7 @@ from .models import model_root
 from .turkish import spoken
 
 MAX_SECONDS = 30
-MAX_BYTES = MAX_SECONDS * 16000 * 4 + 8192
+MAX_BYTES = MAX_SECONDS * 24000 * 4 + 8192
 
 
 def speak(text, voice=None):
@@ -47,7 +47,14 @@ def speak(text, voice=None):
             check=True,
             stderr=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,
-            env={**os.environ, "HF_HUB_OFFLINE": "1"},
+            env={
+                **{
+                    k: os.environ[k]
+                    for k in ("PATH", "HOME", "LANG", "TMPDIR", "SYSTEMROOT", "VIRTUAL_ENV")
+                    if k in os.environ
+                },
+                "HF_HUB_OFFLINE": "1",
+            },
         )
         with wave.open(str(output)) as f:
             if f.getnframes() == 0:

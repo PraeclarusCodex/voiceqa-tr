@@ -85,15 +85,17 @@ def decode_channels(channels, model, layout):
                     flags.add("no_decode")
         if before == len(turns):
             flags.add("no_decode")
-        if role == "unknown":
-            flags.add("role_unknown")
         if any(t.avg_logprob is None or t.avg_logprob < -0.65 for t in turns[before:]):
             flags.add("weak_decode")
     return duration, turns, flags
 
 
 def analyse(payload, model, layout="unknown"):
-    duration, turns, flags = decode_channels(read_wav(payload), model, layout)
+    return analyse_channels(read_wav(payload), model, layout)
+
+
+def analyse_channels(channels, model, layout):
+    duration, turns, flags = decode_channels(channels, model, layout)
     result = assess(duration, turns, acoustic_flags=flags)
     if not hasattr(model, "segments"):
         result["alignment"] = "energy_window"

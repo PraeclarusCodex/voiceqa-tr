@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; media-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>VoiceQA TR · Çağrı inceleme</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#58e3bd"/><path d="M7 15v5m5-11v16m5-19v22m5-16v11m5-8v4" stroke="#0d2d30" stroke-width="2.6" stroke-linecap="round"/></svg>VoiceQA <span>TR</span></div>
+  <nav aria-label="Görünüm"><button data-page="calls" aria-pressed="true">İnceleme</button><button data-page="lab">Ses testleri</button><button data-page="pilot">Pilot hesabı</button></nav>
+  <div class="offline">Yerel demo</div>
+</div></header>
+<main class="wrap">
+<section id="calls">
+<div class="headline"><div><h1>Çağrı inceleme</h1><p>İtirazı, temsilcinin yanıtını ve eksik kanıtı aynı zaman çizgisinde inceleyin.</p></div><span class="label">6 kurgu senaryo</span></div>
+<div class="workspace">
+<aside class="panel"><div class="eyebrow pad">İnceleme listesi</div><div id="queue"></div></aside>
+<div class="panel detail">
+<div class="spread"><div><div class="eyebrow" id="caseNo"></div><h2 id="caseTitle"></h2></div><span id="route"></span></div>
+<div class="strip">
+<div class="spread"><div class="legend"><span class="person">Müşteri</span><span class="agent">Temsilci</span></div><span id="duration"></span></div>
+<div class="lanes" id="lanes"></div>
+<div class="ruler"><span>00:00</span><span id="mid"></span><span id="end"></span></div>
+</div>
+<div class="reason"><div class="eyebrow" id="reason"></div><p id="note"></p></div>
+<div class="spread mini"><h3>Görüşme akışı</h3><span id="counts"></span></div>
+<div id="turns"></div>
+<div class="spread tiny"><div id="player" role="status" aria-live="polite">Bir replik seçin.</div><button id="stop" hidden>Durdur</button></div>
+</div></div></section>
+<section id="lab" hidden>
+<div class="headline"><div><h1>Türkçe ses testleri</h1><p>Aynı 12 cümle, tek sentetik ses, 3 kayıt koşulu. NumPy referans çözümleyicisi.</p></div><span class="label">Yerel CPU ölçümü</span></div>
+<div class="panel roomy">
+<div class="group" id="conditions"><button data-c="clean">Temiz ses</button><button data-c="phone">Telefon bandı</button><button data-c="phone_noise">Bant + gürültü</button></div>
+<div class="comparison" id="models"></div>
+<div class="reason"><div class="eyebrow">Deneyden çıkan karar</div><p id="decision"></p></div>
+<p class="fine">Hedef ifade, her cümlede önceden seçilmiş sözcük grubudur. RTF, hesap süresinin ses süresine oranıdır. 1’in altında olması bu deneyde ses süresinden kısa işlem demektir. Bu sonuçlar gerçek çağrı merkezi performansını göstermez.</p>
+</div></section>
+<section id="pilot" hidden>
+<div class="headline"><div><h1>Pilot hesabı</h1><p>İnceleme süresini sabitleyin. Hangi sıranın kaç kritik vakaya ulaştığını karşılaştırın.</p></div><span class="label">Varsayımsal girdiler</span></div>
+<div class="twocol">
+<div class="panel roomy"><h2>Uzman süresi</h2><p>8 örnek çağrı içinde 3 kritik vaka var.</p>
+<div class="spread slider"><label for="budget">Süre bütçesi</label><strong id="budgetLabel"></strong></div>
+<input id="budget" type="range" min="5" max="40" value="15" step="1">
+<div id="study"></div>
+<p class="fine">Sıralar ve süreler örnek amaçlı elle belirlendi. Sıradaki kayıt kalan süreye sığmayınca inceleme durur. Bu örnek ölçülmüş bir verimlilik kazancı göstermez.</p>
+</div>
+<div class="panel roomy"><h2>Başabaş maliyeti</h2><p>Aynı kayıtları daha kısa sürede inceleme varsayımıyla aylık gider sınırını hesaplayın.</p>
+<div class="inputgrid">
+<label>Aylık incelenen çağrı<input type="number" id="volume" min="1" max="100000000" value="2000"></label>
+<label>Saatlik tam maliyet (TL)<input type="number" id="cost" min="0" max="1000000" value="450"></label>
+<label>Bugün (dk / çağrı)<input type="number" id="before" min="0" step=".1" max="120" value="5"></label>
+<label>Pilotta (dk / çağrı)<input type="number" id="after" min="0" step=".1" max="120" value="3"></label>
+</div>
+<div class="reason"><div class="eyebrow">Aylık toplam gider sınırı</div><strong id="breakEven" aria-live="polite"></strong><p id="hours"></p></div>
+<p class="fine">Tüm çağrıların işlenmesi, altyapı, model, insan kontrolü ve kurulum payı bu bütçeye sığmalı. Açılan kapasitenin nakit tasarrufuna dönüşmesi ayrıca ölçülür.</p>
+</div></div>
+</section>
+<footer><span>VoiceQA TR · 0.1</span><span>Sentetik veri · Banka bağlantısı yok · Karar uzmanda</span></footer>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

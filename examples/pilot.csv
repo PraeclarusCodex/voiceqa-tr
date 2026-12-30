@@ -1,0 +1,9 @@
+case_id,critical,baseline_rank,assisted_rank,baseline_seconds,assisted_seconds
+Q001,0,1,4,300,120
+Q002,1,2,3,240,180
+Q003,0,3,1,300,210
+Q004,1,4,6,220,240
+Q005,0,5,7,260,180
+Q006,1,6,2,180,160
+Q007,0,7,8,300,205
+Q008,0,8,5,300,170

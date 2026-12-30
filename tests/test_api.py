@@ -72,3 +72,53 @@ def test_no_concurrent_inference(client, monkeypatch):
         finally:
             release.set()
         assert future.result().content == b"pcm"
+
+
+def test_missing_model_does_not_echo_path(client, monkeypatch):
+    import numpy as np
+
+    from voiceqa.speech import pcm_wav
+
+    def missing(*args):
+        raise FileNotFoundError("private-path")
+
+    monkeypatch.setattr(api, "backend", missing)
+    result = client.post(
+        "/v1/audio", content=pcm_wav(np.zeros(16000)), headers={"Content-Type": "audio/wav"}
+    )
+    assert result.status_code == 503 and "private-path" not in result.text
+
+
+def test_audio_metadata_only(client, monkeypatch):
+    import numpy as np
+
+    from voiceqa.speech import pcm_wav
+
+    class Local:
+        def decode(self, x):
+            return "Örnek kişi kartımı kaybettim", -0.2
+
+    monkeypatch.setattr(api, "backend", lambda *args: Local())
+    clip = np.zeros(16000, dtype="f")
+    clip[500:5800] = 0.2 * np.sin(np.arange(5300) * 0.3)
+    result = client.post("/v1/audio", content=pcm_wav(clip), headers={"Content-Type": "audio/wav"})
+    assert result.status_code == 200 and result.json()["route"] == "priority"
+    assert "Örnek" not in result.text
+
+
+def test_unknown_role_outside(client, monkeypatch):
+    import numpy as np
+
+    from voiceqa.speech import pcm_wav
+
+    class Local:
+        def decode(self, x):
+            return "Hakem sarı kart gösterdi.", -0.1
+
+    monkeypatch.setattr(api, "backend", lambda *args: Local())
+    clip = np.zeros(16000, dtype="f")
+    clip[500:5800] = 0.2 * np.sin(np.arange(5300) * 0.3)
+    response = client.post(
+        "/v1/audio", content=pcm_wav(clip), headers={"Content-Type": "audio/wav"}
+    )
+    assert response.json()["route"] == "outside" and not response.json()["evidence"]

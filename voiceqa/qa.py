@@ -124,7 +124,6 @@ def assess(duration_ms, turns, *, acoustic_flags=()):
         "weak_decode",
     }:
         raise ValueError("invalid flags")
-    ignored = 0
     for turn in sorted(turns, key=lambda t: t.start_ms):
         if (
             turn.role not in ("agent", "customer", "unknown")
@@ -141,7 +140,6 @@ def assess(duration_ms, turns, *, acoustic_flags=()):
             raise ValueError("invalid turn")
         codes = _inspect(turn)
         if not codes:
-            ignored += 1
             continue
         if turn.role == "unknown":
             flags.add("role_unknown")
@@ -160,6 +158,8 @@ def assess(duration_ms, turns, *, acoustic_flags=()):
     allowed = {e["code"] for e in events if e["role"] != "agent"}
     if not risk:
         events = [e for e in events if e["role"] != "agent" or e["code"] == "untrusted_instruction"]
+    matched = {(e["role"], e["start_ms"], e["end_ms"]) for e in events}
+    ignored = sum((t.role, t.start_ms, t.end_ms) not in matched for t in turns)
     checks = []
     for finding in risk:
         after = [e for e in events if e["role"] == "agent" and e["start_ms"] >= finding["end_ms"]]

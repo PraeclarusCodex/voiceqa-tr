@@ -11,7 +11,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .contracts import MAX_JSON, from_json
-from .pipeline import analyse
+from .pipeline import analyse_channels
 from .speech import MAX_BYTES, backend, read_wav, speak
 
 LINES = {
@@ -75,10 +75,13 @@ def create_app():
 
     def process(data, layout):
         try:
-            read_wav(data)
-            return JSONResponse({**analyse(data, model(), layout), "engine": engine, "model": name})
+            channels = read_wav(data)
+            if len(channels) == 1 and layout != "unknown":
+                raise ValueError("mono layout")
         except (ValueError, TypeError, OverflowError):
             return Response(status_code=422)
+        result = analyse_channels(channels, model(), layout)
+        return JSONResponse({**result, "engine": engine, "model": name})
 
     async def exclusive(fn, *args):
         if not lock.acquire(blocking=False):

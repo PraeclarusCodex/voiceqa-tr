@@ -32,6 +32,8 @@ jobs:
       - run: ruff check .
       - run: python -m pytest -q -m 'not speech'
       - run: python -m voiceqa qa examples/dispute.json
+      - run: python -m scripts.demo --check
+      - run: node --check web/app.js && node --check web/data.js
       - name: Prevent tracked audio, weights and secrets files
         run: |
           if git ls-files | grep -Ei '(^|/)(\.env(\..*)?|private/|models/)|\.(wav|aiff|m4a|ogg|flac|mp3|pem|key|safetensors|onnx|bin|sqlite|jsonl)$'; then
