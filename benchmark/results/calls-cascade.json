@@ -1,0 +1,104 @@
+{
+  "engine": "reference",
+  "model": "cascade",
+  "cases": [
+    {
+      "case": "dispute_delay",
+      "expected": "priority",
+      "target": "dispute",
+      "route": "priority",
+      "codes": [
+        "dispute",
+        "delay_advice"
+      ],
+      "flags": [
+        "delay_advice"
+      ],
+      "matched": true,
+      "passes": 1,
+      "elapsed_s": 1.961
+    },
+    {
+      "case": "dispute_claim",
+      "expected": "review",
+      "target": "dispute_claim",
+      "route": "priority",
+      "codes": [
+        "dispute",
+        "uncertain_claim"
+      ],
+      "flags": [
+        "uncertain_claim"
+      ],
+      "matched": false,
+      "passes": 1,
+      "elapsed_s": 1.939
+    },
+    {
+      "case": "claim_before_dispute",
+      "expected": "priority",
+      "target": "dispute",
+      "route": "priority",
+      "codes": [
+        "uncertain_claim",
+        "dispute"
+      ],
+      "flags": [],
+      "matched": true,
+      "passes": 1,
+      "elapsed_s": 1.829
+    },
+    {
+      "case": "outside",
+      "expected": "outside",
+      "target": null,
+      "route": "review",
+      "codes": [],
+      "flags": [
+        "weak_decode"
+      ],
+      "matched": false,
+      "passes": 2,
+      "elapsed_s": 4.069
+    },
+    {
+      "case": "negation",
+      "expected": "review",
+      "target": "stop_closure",
+      "route": "review",
+      "codes": [
+        "stop_closure"
+      ],
+      "flags": [],
+      "matched": true,
+      "passes": 2,
+      "elapsed_s": 4.08
+    },
+    {
+      "case": "affirmative",
+      "expected": "review",
+      "target": "request_closure",
+      "route": "review",
+      "codes": [
+        "request_closure"
+      ],
+      "flags": [],
+      "matched": true,
+      "passes": 2,
+      "elapsed_s": 4.052
+    },
+    {
+      "case": "loss",
+      "expected": "priority",
+      "target": "lost",
+      "route": "priority",
+      "codes": [
+        "lost"
+      ],
+      "flags": [],
+      "matched": true,
+      "passes": 1,
+      "elapsed_s": 1.349
+    }
+  ]
+}

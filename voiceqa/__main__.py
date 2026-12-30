@@ -32,7 +32,11 @@ def main():
         tool = sub.add_parser(cmd)
         tool.add_argument("input", type=Path)
         tool.add_argument("--engine", choices=["reference", "faster"], default="reference")
-        tool.add_argument("--model", choices=MODELS, default="base")
+        tool.add_argument(
+            "--model",
+            choices=[*MODELS, "cascade"] if cmd == "analyse" else list(MODELS),
+            default="base",
+        )
         tool.add_argument(
             "--layout", choices=["customer-left", "agent-left", "unknown"], default="unknown"
         )
@@ -60,13 +64,17 @@ def main():
                 f.write(audio)
             result = {"bytes": len(audio)}
         else:
-            from .pipeline import analyse, decode_channels
+            from .pipeline import analyse, cascade, decode_channels
             from .speech import MAX_BYTES, backend, read_wav
 
             payload = _read(args.input, MAX_BYTES)
-            model = backend(args.engine, args.model)
+            model = backend(args.engine, "base" if args.model == "cascade" else args.model)
             if args.cmd == "analyse":
-                result = analyse(payload, model, args.layout)
+                result = (
+                    cascade(payload, model, backend(args.engine, "small"), args.layout)
+                    if args.model == "cascade"
+                    else analyse(payload, model, args.layout)
+                )
             else:
                 from dataclasses import asdict
 

@@ -40,6 +40,16 @@ jobs:
             echo "::error::Unexpected sensitive file type"
             exit 1
           fi
+  container:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - run: sh scripts/container-smoke.sh
   speech:
     if: github.event_name == 'workflow_dispatch' && inputs.speech && github.ref == 'refs/heads/main'
     needs: tests

@@ -1,0 +1,42 @@
+{
+  "run": "https://github.com/PraeclarusCodex/voiceqa-tr/actions/runs/52793086035",
+  "tts": "espeak-ng tr",
+  "runtime": "faster-whisper 1.2.1, ctranslate2 4.9.5, CPU int8, ubuntu-24.04",
+  "engine": "faster",
+  "model": "base",
+  "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "load_s": 0.44,
+  "nonempty_controls": {
+    "silence": false,
+    "noise": false
+  },
+  "conditions": {
+    "clean": {
+      "clips": 12,
+      "wer": 0.8,
+      "target_exact": 2,
+      "audio_s": 28.38,
+      "compute_s": 6.85,
+      "rtf": 0.241,
+      "p95_s": 0.681
+    },
+    "phone": {
+      "clips": 12,
+      "wer": 0.9667,
+      "target_exact": 1,
+      "audio_s": 28.38,
+      "compute_s": 6.8,
+      "rtf": 0.239,
+      "p95_s": 0.644
+    },
+    "phone_noise": {
+      "clips": 12,
+      "wer": 2.8333,
+      "target_exact": 0,
+      "audio_s": 28.38,
+      "compute_s": 10.98,
+      "rtf": 0.387,
+      "p95_s": 2.439
+    }
+  }
+}

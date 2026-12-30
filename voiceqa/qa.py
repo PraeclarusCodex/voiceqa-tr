@@ -85,6 +85,8 @@ def _inspect(turn):
             "itiraz başvurunuzu aldım",
         }:
             signals.add("dispute_claim")
+        elif re.search(r"\bitiraz (?:kayd|başvur)\w* (?:oluştur|alın|ald)\w*", text):
+            signals.add("uncertain_claim")
         if text in {"kartınızı bloke ettim", "kartınızı kullanıma kapattım"}:
             signals.add("block_claim")
     return signals
@@ -165,6 +167,8 @@ def assess(duration_ms, turns, *, acoustic_flags=()):
         after = [e for e in events if e["role"] == "agent" and e["start_ms"] >= finding["end_ms"]]
         expected = {"dispute": "dispute_claim", "lost": "block_claim"}[finding["code"]]
         claim = next((e for e in after if e["code"] == expected and not e["weak"]), None)
+        if any(e["code"] == "uncertain_claim" for e in after):
+            flags.add("uncertain_claim")
         delayed = any(e["code"] == "delay_advice" for e in after)
         if delayed:
             flags.add("delay_advice")

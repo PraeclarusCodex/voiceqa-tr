@@ -1,0 +1,106 @@
+{
+  "engine": "reference",
+  "model": "base",
+  "cases": [
+    {
+      "case": "dispute_delay",
+      "expected": "priority",
+      "target": "dispute",
+      "route": "priority",
+      "codes": [
+        "dispute",
+        "delay_advice"
+      ],
+      "flags": [
+        "delay_advice"
+      ],
+      "matched": true,
+      "passes": 1,
+      "elapsed_s": 1.893
+    },
+    {
+      "case": "dispute_claim",
+      "expected": "review",
+      "target": "dispute_claim",
+      "route": "priority",
+      "codes": [
+        "dispute",
+        "uncertain_claim"
+      ],
+      "flags": [
+        "uncertain_claim"
+      ],
+      "matched": false,
+      "passes": 1,
+      "elapsed_s": 1.632
+    },
+    {
+      "case": "claim_before_dispute",
+      "expected": "priority",
+      "target": "dispute",
+      "route": "priority",
+      "codes": [
+        "uncertain_claim",
+        "dispute"
+      ],
+      "flags": [],
+      "matched": true,
+      "passes": 1,
+      "elapsed_s": 1.924
+    },
+    {
+      "case": "outside",
+      "expected": "outside",
+      "target": null,
+      "route": "review",
+      "codes": [],
+      "flags": [
+        "weak_decode"
+      ],
+      "matched": false,
+      "passes": 1,
+      "elapsed_s": 0.89
+    },
+    {
+      "case": "negation",
+      "expected": "review",
+      "target": "stop_closure",
+      "route": "review",
+      "codes": [
+        "unclear_scope"
+      ],
+      "flags": [
+        "unclear_scope"
+      ],
+      "matched": false,
+      "passes": 1,
+      "elapsed_s": 0.818
+    },
+    {
+      "case": "affirmative",
+      "expected": "review",
+      "target": "request_closure",
+      "route": "review",
+      "codes": [],
+      "flags": [
+        "weak_decode"
+      ],
+      "matched": false,
+      "passes": 1,
+      "elapsed_s": 0.852
+    },
+    {
+      "case": "loss",
+      "expected": "priority",
+      "target": "lost",
+      "route": "priority",
+      "codes": [
+        "lost"
+      ],
+      "flags": [],
+      "matched": true,
+      "passes": 1,
+      "elapsed_s": 0.862
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!pyproject.toml
+!LICENSE
+!README.md
+!voiceqa/
+!voiceqa/*.py
+!examples/
+!examples/dispute.json

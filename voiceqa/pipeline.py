@@ -102,3 +102,31 @@ def analyse_channels(channels, model, layout):
     else:
         result["alignment"] = "asr_segment"
     return result
+
+
+def cascade(payload, first_model, second_model, layout="unknown"):
+    """Retry uncertain lexical evidence once. Never overrule an observed risk or consent cue."""
+    channels = read_wav(payload)
+    first = analyse_channels(channels, first_model, layout)
+    flags = set(first["flags"])
+    protected = {"dispute", "lost", "stop_closure", "request_closure", "untrusted_instruction"}
+    codes = {e["code"] for e in first["evidence"]}
+    may_retry = bool(flags & {"no_decode", "weak_decode", "unclear_scope"})
+    if (
+        not may_retry
+        or codes & protected
+        or flags & {"unreliable_audio", "clipping", "possible_bleed", "mixed_context"}
+    ):
+        return {**first, "pass_count": 1, "selected_pass": 1}
+    second = analyse_channels(channels, second_model, layout)
+    # Only promote concrete evidence. A second guess cannot turn uncertainty into clearance.
+    new_codes = {e["code"] for e in second["evidence"]}
+    use_new = bool(new_codes & protected) and second["review_required"]
+    chosen = second if use_new else first
+    return {
+        **chosen,
+        "pass_count": 2,
+        "selected_pass": 2 if use_new else 1,
+        "first_flags": first["flags"],
+        "second_flags": second["flags"],
+    }
