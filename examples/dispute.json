@@ -1,0 +1,9 @@
+{
+  "duration_ms": 18000,
+  "turns": [
+    {"role": "agent", "start_ms": 200, "end_ms": 2700, "text": "Merhaba, nasıl yardımcı olabilirim?"},
+    {"role": "customer", "start_ms": 3100, "end_ms": 7500, "text": "Kartımda tanımadığım bir işlem var. Bu işlemi ben yapmadım."},
+    {"role": "agent", "start_ms": 10800, "end_ms": 14200, "text": "Birkaç gün bekleyin, kendiliğinden düzelir."},
+    {"role": "customer", "start_ms": 13800, "end_ms": 17100, "text": "Kartımı kapatmayın. İtiraz etmek istiyorum."}
+  ]
+}

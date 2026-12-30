@@ -1,0 +1,39 @@
+{
+  "engine": "reference",
+  "model": "base",
+  "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "load_s": 0.29,
+  "nonempty_controls": {
+    "silence": false,
+    "noise": true
+  },
+  "conditions": {
+    "clean": {
+      "clips": 12,
+      "wer": 0.3333,
+      "target_exact": 8,
+      "audio_s": 26.36,
+      "compute_s": 13.77,
+      "rtf": 0.522,
+      "p95_s": 1.773
+    },
+    "phone": {
+      "clips": 12,
+      "wer": 0.5167,
+      "target_exact": 3,
+      "audio_s": 26.36,
+      "compute_s": 14.52,
+      "rtf": 0.551,
+      "p95_s": 1.578
+    },
+    "phone_noise": {
+      "clips": 12,
+      "wer": 0.95,
+      "target_exact": 0,
+      "audio_s": 26.36,
+      "compute_s": 15.24,
+      "rtf": 0.578,
+      "p95_s": 2.297
+    }
+  }
+}

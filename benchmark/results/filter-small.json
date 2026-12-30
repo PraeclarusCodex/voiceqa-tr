@@ -1,0 +1,114 @@
+{
+  "model": "small",
+  "phone_noise_filtered": {
+    "clips": 12,
+    "wer": 0.95,
+    "target_exact": 1,
+    "audio_s": 26.36,
+    "compute_s": 33.35,
+    "rtf": 1.265,
+    "p95_s": 3.111
+  },
+  "guard": {
+    "silence": "quiet",
+    "noise": "unreliable_audio"
+  },
+  "rows": [
+    {
+      "case": "dispute",
+      "words": 5,
+      "edits": 6,
+      "target": 0,
+      "seconds": 2.399375,
+      "compute": 2.9397305420134217
+    },
+    {
+      "case": "denial",
+      "words": 4,
+      "edits": 4,
+      "target": 0,
+      "seconds": 1.549625,
+      "compute": 2.4581806670175865
+    },
+    {
+      "case": "affirm",
+      "words": 4,
+      "edits": 0,
+      "target": 1,
+      "seconds": 1.41025,
+      "compute": 2.4940196669776924
+    },
+    {
+      "case": "negative",
+      "words": 2,
+      "edits": 4,
+      "target": 0,
+      "seconds": 1.43575,
+      "compute": 2.5639421249506995
+    },
+    {
+      "case": "positive",
+      "words": 2,
+      "edits": 2,
+      "target": 0,
+      "seconds": 1.215125,
+      "compute": 2.5817300410126336
+    },
+    {
+      "case": "amount",
+      "words": 7,
+      "edits": 5,
+      "target": 0,
+      "seconds": 2.5635,
+      "compute": 2.605659624969121
+    },
+    {
+      "case": "other_amount",
+      "words": 6,
+      "edits": 6,
+      "target": 0,
+      "seconds": 2.3545,
+      "compute": 2.758788957959041
+    },
+    {
+      "case": "fraction",
+      "words": 13,
+      "edits": 13,
+      "target": 0,
+      "seconds": 4.628375,
+      "compute": 3.1521934579941444
+    },
+    {
+      "case": "policy",
+      "words": 4,
+      "edits": 4,
+      "target": 0,
+      "seconds": 2.713125,
+      "compute": 3.0423626250121742
+    },
+    {
+      "case": "outside",
+      "words": 6,
+      "edits": 5,
+      "target": 0,
+      "seconds": 2.44325,
+      "compute": 2.8203130830079317
+    },
+    {
+      "case": "false_friend",
+      "words": 4,
+      "edits": 4,
+      "target": 0,
+      "seconds": 1.9585,
+      "compute": 3.0781167080276646
+    },
+    {
+      "case": "lost",
+      "words": 3,
+      "edits": 4,
+      "target": 0,
+      "seconds": 1.691125,
+      "compute": 2.852551208983641
+    }
+  ]
+}

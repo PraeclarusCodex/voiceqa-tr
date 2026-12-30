@@ -1,0 +1,23 @@
+{
+  "development": {
+    "clean": {
+      "speech_candidate": 12
+    },
+    "phone": {
+      "speech_candidate": 12
+    },
+    "phone_noise": {
+      "unreliable_audio": 12
+    },
+    "unseen_20db": {
+      "speech_candidate": 12
+    },
+    "unseen_5db": {
+      "unreliable_audio": 12
+    }
+  },
+  "controls": {
+    "quiet": "quiet",
+    "white_noise": "unreliable_audio"
+  }
+}
